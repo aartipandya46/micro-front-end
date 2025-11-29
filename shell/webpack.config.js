@@ -1,5 +1,5 @@
 const HtmlWebpackPlugin = require("html-webpack-plugin");
-const {ModuleFederationPlugin} = require("webpack").container;
+const { ModuleFederationPlugin } = require("webpack").container;
 const ExternalTemplateRemotesPlugin = require("external-remotes-plugin");
 const path = require("path");
 
@@ -32,7 +32,11 @@ module.exports = {
         app1: "app1@http://localhost:3001/remoteEntry.js",
         app2: "app2@http://localhost:3002/remoteEntry.js",
       },
-      shared: {react: {singleton: true}, "react-dom": {singleton: true}},
+      shared: {
+        react: { singleton: true, eager: true },
+        "react-dom": { singleton: true, eager: true },
+        zustand: { singleton: true, eager: true, requiredVersion: false },
+      },
     }),
     new ExternalTemplateRemotesPlugin(),
     new HtmlWebpackPlugin({
@@ -40,4 +44,3 @@ module.exports = {
     }),
   ],
 };
-
