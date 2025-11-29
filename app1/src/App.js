@@ -1,14 +1,12 @@
 import React from "react";
-import Button from "./Components/Button"
 import Navbar from "./Components/Navbar";
 
-const App = ({component}) => {
+const App = () => {
   return (
     <div>
-    <Navbar/>
+      <Navbar />
     </div>
-  )
-}
+  );
+};
 
 export default App;
-

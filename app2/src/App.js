@@ -1,11 +1,7 @@
 import React from "react";
-
-const App = ({component}) => {
-  return (
-    <div>
-    </div>
-  )
-}
+import UsageHistory from "./Components/UsageHistory";
+const App = () => {
+  return <UsageHistory />;
+};
 
 export default App;
-
